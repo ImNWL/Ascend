@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ascend - 股票技术分析</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/hammerjs@2.0.8/hammer.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📈 Ascend 股票分析</h1>
+            <p>周线数据 · SMA(10,20,40) · RSI(14)</p>
+        </header>
+
+        <div class="input-section">
+            <input 
+                type="text" 
+                id="stockCode" 
+                placeholder="输入股票代码 (如: AAPL, TSLA, 600519)"
+                autocomplete="off"
+                value="TQQQ"
+            >
+            <button id="analyzeBtn" onclick="analyze()">开始分析</button>
+        </div>
+
+        <div id="loading" class="loading hidden">加载中...</div>
+        <div id="error" class="error hidden"></div>
+
+        <div id="results" class="hidden">
+            <div class="stock-info">
+                <h2 id="stockName"></h2>
+                <div id="latestData" class="latest-data"></div>
+            </div>
+
+            <div class="charts">
+                <div class="chart-container">
+                    <div class="chart-controls">
+                        <button onclick="resetZoom('price')" class="chart-btn">🔄 重置</button>
+                        <button onclick="zoomIn('price')" class="chart-btn">🔍+ 放大</button>
+                        <button onclick="zoomOut('price')" class="chart-btn">🔍- 缩小</button>
+                    </div>
+                    <canvas id="priceChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-controls">
+                        <button onclick="resetZoom('rsi')" class="chart-btn">🔄 重置</button>
+                        <button onclick="zoomIn('rsi')" class="chart-btn">🔍+ 放大</button>
+                        <button onclick="zoomOut('rsi')" class="chart-btn">🔍- 缩小</button>
+                    </div>
+                    <canvas id="rsiChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

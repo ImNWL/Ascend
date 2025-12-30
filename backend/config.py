@@ -1,0 +1,6 @@
+"""配置"""
+SMA_PERIODS = [10, 20, 40]
+RSI_PERIOD = 14
+DEFAULT_PERIOD = "max"  # 从2015-01-01开始获取所有数据
+DEFAULT_INTERVAL = "1wk"
+
